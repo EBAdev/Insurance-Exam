@@ -1,0 +1,222 @@
+\chapter{Claim Counts}
+
+\section{Præsentation af emnet}
+
+Et forsikringsselskab påtager sig risikoen for sine kunder mod betaling af en præmie $p$. Til
+gengæld forpligter selskabet sig til at dække kundernes eventuelle tab, helt eller delvist.
+
+For at kunne fastsætte præmier er det nødvendigt at modellere både antallet af skader og størrelsen
+af de enkelte skader. I kurset har vi betragtet en homogen portefølje, hvor vi antager følgende:
+
+\begin{itemize}
+    \item Skader indtræffer på tidspunkterne $T_i$, $i \in \N$, hvor
+    $0 \le T_1 \le T_2 \le \ldots$.
+    \item Skaden på tidspunkt $T_i$ har størrelse $X_i$, hvor
+    $(X_i)_{i \in \N}$ er en i.i.d. følge af stokastiske variable.
+    \item Skadestørrelserne er uafhængige af skadestidspunkterne.
+\end{itemize}
+
+Vi kan dermed modellere antallet af skader frem til tidspunkt $t$ ved tælleprocessen
+\[
+N(t) = \#\{i \in \N : T_i \le t\}.
+\]
+
+Den mest almindelige model for antallet af skader i en homogen portefølje er den homogene
+Poisson-proces.
+
+\begin{definition*}[1.2 (Homogen Poisson-proces)]
+En stokastisk proces $(N(t))_{t \ge 0}$ er en homogen Poisson-proces med intensitet $\lambda > 0$, hvis:
+\begin{itemize}
+    \item $N(0)=0$ næsten sikkert.
+    \item $t \mapsto N(t)$ er càdlàg, voksende og tager værdier i $\N_0$.
+    \item For $0 \le s < t$ gælder
+    \[
+    N(t)-N(s) \sim \mathrm{Pois}(\lambda(t-s)).
+    \]
+    \item Processen har uafhængige tilvækster.
+\end{itemize}
+\end{definition*}
+
+En alternativ måde at konstruere en tælleproces på er ved hjælp af ventetider mellem successive hændelser.
+
+\begin{definition*}[1.4 (Renewal-proces)]
+Lad $(W_i)_{i \in \N}$ være en i.i.d. følge af ikke-negative ventetider. Definer ankomsttidspunkterne ved
+\[
+T_0=0, \qquad T_n = \sum_{i=1}^n W_i.
+\]
+Så kaldes $(T_n)_{n \in \N_0}$ en renewal-proces, og den tilhørende renewal-tælleproces er givet ved
+\[
+N(t) = \#\{i \in \N : T_i \le t\}, \qquad t \ge 0.
+\]
+\end{definition*}
+
+\section{Hovedbevis}
+
+Vi vil nu vise, at en homogen Poisson-proces kan konstrueres ved hjælp af i.i.d. eksponentielle ventetider. Resultatet giver os samtidig en simpel algoritme til simulering af skadesantal.
+
+\begin{proposition*}[1.2 (Homogen Poisson-proces som renewal-proces)]
+Lad $(N(t))_{t \ge 0}$ være en homogen Poisson-proces med intensitet $\lambda > 0$ og ankomsttidspunkter $(T_i)_{i \in \N}$.
+
+\begin{enumerate}
+    \item Ventetiderne $W_i = T_i-T_{i-1}$, hvor $T_0=0$, er i.i.d. med
+    \[
+    W_i \sim \mathrm{Exp}(\lambda).
+    \]
+    Dermed er Poisson-processen en renewal-proces.
+
+    \item Omvendt, hvis $(W_i)_{i \in \N}$ er en i.i.d. følge med
+    $W_i \sim \mathrm{Exp}(\lambda)$, og $N(t)$ er den tilhørende renewal-tælleproces, så er $(N(t))_{t \ge 0}$ en homogen Poisson-proces med intensitet $\lambda$.
+\end{enumerate}
+\end{proposition*}
+
+\begin{proof}
+\begin{description}
+\item []
+\item[(1)] 
+\end{description}
+
+Vi viser, at $(W_i)_{i\in\N}$ er en i.i.d. følge med
+$W_i\sim\mathrm{Exp}(\lambda)$.
+
+For den første ventetid $W_1=T_1$ gælder for $t\ge 0$:
+\[
+\P(W_1>t)
+=\P(N(t)=0)
+=\ee^{-\lambda t},
+\]
+hvor vi har benyttet, at $N(t)\sim\mathrm{Pois}(\lambda t)$.
+Dermed er $W_1\sim\mathrm{Exp}(\lambda)$.
+
+Antag nu, at $W_1,\ldots,W_n$ er i.i.d. eksponentialfordelte med parameter $\lambda$. Vi betragter
+den næste ventetid
+\[
+W_{n+1}=T_{n+1}-T_n.
+\]
+
+For $t\ge 0$ og $0\le t_1\le\ldots\le t_n$ har vi
+\begin{align*}
+&\P(W_{n+1}>t\mid T_1=t_1,\ldots,T_n=t_n)\\
+&=\P(N(t_n+t)-N(t_n)=0
+  \mid T_1=t_1,\ldots,T_n=t_n)\\
+&=\P(N(t_n+t)-N(t_n)=0)\\
+&=\P(N(t)=0)\\
+&=\ee^{-\lambda t}.
+\end{align*}
+Her har vi benyttet, at Poisson-processen har uafhængige og stationære tilvækster.
+
+Den betingede fordeling af $W_{n+1}$ afhænger således ikke af de tidligere ankomsttidspunkter, og
+dermed heller ikke af de tidligere ventetider. Dermed er $W_{n+1}$ uafhængig af $(W_1,\ldots,W_n)$
+og
+\[
+W_{n+1}\sim\mathrm{Exp}(\lambda).
+\]
+Resultatet følger nu ved induktion i $n$.
+
+\begin{description}
+\item[(2)] 
+\end{description}
+
+Lad $(W_i)_{i \in \N}$ være i.i.d. eksponentialfordelte variable med parameter $\lambda$, og sæt
+\[
+T_n = \sum_{i=1}^n W_i,
+\qquad
+N(t)=\#\{n \ge 1:T_n \le t\}.
+\]
+
+Vi vil først vise, at $N(t)$ er Poisson-fordelt.
+
+For $n=0$ har vi
+\[
+\P(N(t)=0)=\P(W_1>t)=\ee^{-\lambda t}.
+\]
+For $n \ge 1$ gælder
+\[
+\P(N(t)=n)
+=\P(T_n \le t < T_{n+1})
+=\int_0^t \P(W_{n+1}>t-s)f_{T_n}(s) \d s.
+\]
+
+Da summen af $n$ uafhængige eksponentialfordelte variable har en Erlang-fordeling, er tætheden for $T_n$ givet ved
+\[
+f_{T_n}(s)
+=\frac{\lambda^n s^{n-1}}{(n-1)!}e^{-\lambda s},
+\qquad s \ge 0.
+\]
+
+Vi får derfor
+\begin{align*}
+\P(N(t)=n)
+&=\int_0^t \ee^{-\lambda(t-s)}
+\frac{\lambda^n s^{n-1}}{(n-1)!}\ee^{-\lambda s} \d s
+=\ee^{-\lambda t}
+\frac{\lambda^n}{(n-1)!}
+\int_0^t s^{n-1} \d s
+=\ee^{-\lambda t}\frac{(\lambda t)^n}{n!}.
+\end{align*}
+
+Altså gælder
+\[
+N(t)\sim \mathrm{Pois}(\lambda t).
+\]
+
+Det mangler nu at vise, at processen har stationære og uafhængige tilvækster. Lad derfor $s,t \ge
+0$. Eksponentialfordelingens er hukommelsesløs, altså gælder 
+\[
+\P(W_1>s+t \mid W_1>s)
+=\P(W_1>t).
+\]
+Ovenstående udtrykker, at den resterende ventetid efter et vilkårligt tidspunkt $s$, givet at
+der endnu ikke er indtruffet en ankomst, stadig er eksponentialfordelt med parameter $\lambda$.
+
+Efter den næste ankomst følger igen en uafhængig eksponentialfordelt ventetid. Derfor har processen
+efter tidspunkt $s$ samme fordeling som en ny renewal-proces startet ved nul, og den er uafhængig af
+processen frem til $s$.
+
+Dermed har vi
+\[
+N(s+t)-N(s)\sim \mathrm{Pois}(\lambda t),
+\]
+og tilvæksten er uafhængig af fortiden.
+
+Processen har således stationære og uafhængige tilvækster samt Poisson-fordelte tilvækster. Derfor er $(N(t))_{t \ge 0}$ en homogen Poisson-proces med intensitet $\lambda$.
+\end{proof}
+
+{\color{gray}
+Simulering af en homogen Poisson-proces på intervallet $[0,t]$ kan nu foretages således:
+
+\begin{itemize}
+    \item Lad $\lambda > 0$ og $t > 0$ være givet.
+    \item Sæt $t_{\mathrm{sim}}=0$ og $n=0$.
+    \item Så længe $t_{\mathrm{sim}} < t$:
+    \begin{itemize}
+        \item Simulér $W_{n+1} \sim \mathrm{Exp}(\lambda)$.
+        \item Sæt $t_{\mathrm{sim}}=t_{\mathrm{sim}}+W_{n+1}$.
+        \item Sæt $T_{n+1}=t_{\mathrm{sim}}$ og $n=n+1$.
+    \end{itemize}
+    \item Antallet af ankomster inden for $[0,t]$ er da antallet af simulerede ankomsttidspunkter, der ligger inden for intervallet.
+\end{itemize}
+
+Bemærk, at det sidste simulerede ankomsttidspunkt kan ligge efter $t$. Dette tidspunkt skal ikke medregnes i $N(t)$.
+}
+
+\section{Relation til artikel}
+
+Som nævnt tidligere har vi ikke kun skadesantallet, men også skadesstørrelserne $(X_i)_{i \in \N}$. Den samlede skadesbetaling frem til tidspunkt $t$ er derfor givet ved en compound Poisson-proces under $\P$:
+\[
+A(t)=\sum_{i=1}^{N(t)}X_i.
+\]
+
+I kurset har vi betragtet prisfastsættelse under $\P$ ved at specificere en eksogen variabel kaldet safety loading. Det ville dog være fordelagtigt, hvis vi i stedet kunne specificere et risikoneutralt mål, da vi dermed kunne anvende den generelle finansielle teori om arbitragefri prisfastsættelse.
+
+Dette er netop udgangspunktet for artiklen \emph{A Martingale Approach to Premium Calculation Principles in an Arbitrage Free Market} af Delbaen og Haezendonck (1989).
+
+Forfatterne betragter den samme compound Poisson-proces, men nu i et klassisk arbitragefrit finansielt marked. Ved hjælp af den første fundamentale sætning for arbitragefri prisfastsættelse argumenterer de for, at der under passende markedsantagelser eksisterer ækvivalente martingalmål $\Q$.
+
+Artiklen karakteriserer de sandsynlighedsmål $\Q$, som bevarer, at $A(t)$ er en compound Poisson-proces. Det vises, at disse mål kan karakteriseres ved en Borel-målelig afbildning
+\[
+\beta:[0,\infty)\to\R.
+\]
+
+Under $\Q^\beta$ vil $A(t)$ fortsat være en compound Poisson-proces, men intensiteten $\lambda$ for antallet af skader kan ændres, ligesom fordelingen af skadesstørrelserne $(X_i)_{i \in \N}$ kan ændres.
+
+Valget af $\beta$ bestemmer således indirekte et prisfastsættelsesprincip for forsikringsrisikoen. Det er her, den klassiske safety-loading-baserede prisfastsættelse og den arbitragefri finansielle tilgang overlapper.
