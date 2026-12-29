@@ -1,2 +1,212 @@
 \chapter{Sum of Claims}
+\selectlanguage{danish}
+
+Vi definerer først den samlede skadestørelse:
+\[ 
+A_n = \sum_{i=1}^{n} X_i, \quad  n \ge 1
+.\]
+Her er $(X_i)_{i \in \N}$ en iid. følge af stokastiske variable med fordeling $F_X$. Som
+forsikringsselskab kan vi betragte denne sum fra to vinkler:
+\begin{enumerate}
+  \item $n$ er antallet af policer i porteføljen og $X_i$ er skadestørrelsen på den $i$'te police.
+  \item $n$ er et (diskret) tidspunkt og $X_i$ den samlede skadestørelse for perioden $(n-1,n]$.
+\end{enumerate}
+I kurset har vi forsøgt at beskrive sandsynligheden for at denne sum er stor, altså: 
+\[ 
+  \Pi_n(x) = \P(A_n > x), \quad  x > \E[X_1]
+.\]
+Det er klart at $\Pi_n$ afhænger af skadefordelingen $F_X$, helt har det vist sig praktisk at
+opdele de mulige skades fordelinger i to klasser, vi definerer:
+\begin{definition}[(Light- \& Heavy-tailed)]
+  For en fordeling $F_X$ på $[0,\infty )$ siger vi at:
+\begin{enumerate}
+  \item $F_X$ er \textbf{light-tailed} hvis $m_X(s) = \E [\ee^{s X}]  < \infty $ for nogle $s > 0$
+  \item $F_X$ er \textbf{heavy-tailed} hvis $m_X(s) = \infty $ for alle $s >0$
+\end{enumerate}
+$m_X(\cdot )$ kaldes den momentgenererende funktion (m.g.f) for $X$
+\end{definition}
+
+\section{Light-Tailed fordelinger}
+Hvis $F_X$ er light-tailed, findes m.g.f. for nogle $s$. For disse $s$ definerer vi den
+\emph{cumulant} genererende funktion (c.g.f) ved:
+\[ 
+  \kappa_X(s) = \log m_X(s) = \log \E[\ee^{s X}]
+.\]
+Der gælder:
+\[ 
+  \kappa'_X(0) = \E[X] \quad \text{ og } \kappa''_X(0) = \V[X]
+.\]
+Ydermere, hvis $X_1\indp X_2$ gælder:
+\[ 
+\kappa_{X_1 + X_2}(s) = \kappa_{X_1}(s) +  \kappa_{X_2}(s) 
+.\]
+{\color{gray}
+  For at set dette bemærk at:
+  \[ 
+    \kappa'(s) = \frac{\E[X\ee^{s X}]}{\E[\ee^{s X}]}, \quad 
+    \kappa''(s) 
+    = \frac{\E[X^2 \ee^{s X}]}{\E[\ee^{s X}]} - \frac{\E[X\ee^{s X}]^2}{\E[\ee^{s X}]^2 } 
+    = \frac{\E[X^2 \ee^{sX}]\E[\ee^{s X}] - \E[X\ee^{s X}]^2 }{\E[\ee^{s X}]^2 } 
+  ,\]
+Forudsat at m.g.f er endelig i et åbent interval omkring nul, så differentiationen er veldefineret.
+Sættes $s =0$ får vi de ønskede momenter. Antag $X_1 \indp X_2$ så:
+\[ 
+  \kappa_{X_1 + X_2}(s)  
+  = \log\E[ \ee^{s (X_1+X_2)} ] 
+  = \log\E[ \ee^{sX_1}\ee^{sX_2} ] 
+  \overset{\indp}{=}  
+  \log(\E[ \ee^{sX_1}]\E[\ee^{sX_2} ]) 
+  = \kappa_{X_1}(s) + \kappa_{X_2}(s)
+.\]
+Hvormed vi er færdige.
+}\bigskip
+
+Det kan vises at $\kappa_X(s)$ er konveks, hvormed dets domæne $\Theta = \{ \kappa_X(\theta) <
+\infty \}$ er et interval. Dermed kan vi definerer Legendre-Fenchel transformationen for $x \in \R$
+ved:
+\[ 
+\kappa_X^{*}(x) = \sup_{\theta \in \R} \theta x - \kappa_X(\theta)
+.\]
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/legendre-fenchel.png}
+\caption{Visualisering af Legendre-Fenchel transformationen}
+\end{figure}
+De førnævnte egenskaber for c.g.f.'en giver desuden at hvis $\theta^{*}=\theta(x) \in \Theta$ findes
+således at $x = \kappa'_X(\theta^{*})$ gælder plug-in princippet:
+\[ 
+\kappa^{*}_X(x) = \theta^{*}x - \kappa_X(\theta^{*})
+,\]
+hvilket leder til følgende resultat:
+\begin{theorem*}[III.3.7 (Chernoff-begrænsningen)] 
+  Lad $x > \E[X]$ og antag at $\theta^{*}$ optimerer $\kappa_X^{x}(x)$, da gælder
+  \begin{enumerate}
+  \item Chernoff begræsningnen
+    \[ 
+    \P(A_n > n x) \le \ee^{-n \kappa^{*}(x)}
+    .\]
+  \item Hvis vi også har $\kappa''_X(\theta^{*}) < \infty $ gælder:
+    \[ 
+    \frac{1}{n} \log \P(A_n > n x) \xrightarrow[n \to \infty ]{} - \kappa_X^{*}(x)
+    .\]
+  \end{enumerate}
+\end{theorem*}
+\begin{proof}[for (1)] 
+  Skriv
+  \begin{align*} 
+    \P(A_n > n x) 
+    &= \P(\ee^{\theta A_n} > \ee^{\theta n x}) 
+    \le \frac{\E[\ee^{\theta A_n}]}{\ee^{\theta n x}} \\
+    &= \frac{\E[\ee^{\theta \sum_{i=1}^{n} X_i}]}{\ee^{xn}}  
+    = \frac{m_X(\theta)^{n}}{\ee^{\theta x n}}  = \ee^{-n (x \theta - \log m_X(\theta)} = \ee^{-n
+    \kappa_X^{*}(x)}
+  ,\end{align*}
+  hvor uligheden er Markovs ulighed, og hvor vi har brugt uafhængighed samt ens fordeling af
+  $X_i$'erne.
+\qed
+\end{proof}
+\section{Heavy-tailed fordelinger}
+Antag nu at $F_X$ er heavy-tailed. Definitionen af heavy-tailed er for generel til vores kursus og
+vi antager derfor yderligere at $F_X$ er en subexponential fordeling, som vi definerer ved:
+\begin{definition*}[(Subexponential)]
+  En fordeling $F_X$ kaldes subexponential hvis
+  \[ 
+  \frac{\overline{F^{*2}}(x)}{\overline{F}(x)} \xrightarrow[x \to \infty ]{} \to 2
+  ,\]
+  hvor $\overline{F^{*n}}(x) = \P(X_1 + \ldots + X_n > x)$.
+\end{definition*}
+Vi har da følgende resultat:
+\begin{proposition*}
+Lad $F$ være en fordeling på $[0,\infty )$, da gælder
+\[ 
+\P(\max \{ X_1, X_2 \} > x) \sim  2 \overline{F}(x) \quad  \text{for }x \to \infty 
+.\]
+\end{proposition*}
+\begin{proof}
+Ved inklusion-eksklusion gælder:
+\[ 
+\P( \max \{ X_1, X_2 \} > x ) = \P(X_1 > x ) + \P(X_2 > x ) - \P(X_1 > x, X_2 > x) 
+=  2 \overline{F}(x) - (\overline{F}(x))^2  \sim  2\overline{F}(x)
+.\]
+\qed
+\end{proof}
+Da $F_X$ er subexponential giver ovenstående resultat 
+\[ 
+  \P(X_1+X_2 > x) = \overline{F^{*2}} \sim 2\overline{F}(x) \sim  \P(\max \{ X_1,X_2 \}> x)
+  \quad \text{for }x \to \infty 
+.\]
+Idet, $F_X$ har positiv støtte: 
+\[ 
+  \{ \max \{ X_1, X_2  \} > x \} \subseteq  \{  X_1 + X_2 > x \}
+.\]
+er den eneste måde at summen af subexponentiale stokastiske variable kan blive meget stor er ved at
+en af de stokastiske variable bliver meget stor. Det kalder vi \emph{principle of a single large
+jump.}
+
+Dette princip giver intuitionen for et hvad der sker med $\Pi_n$ for $n \in \N$. Helt konkret ser vi
+at i der for subexponential fordelinger gælder: 
+\[ 
+\Pi_n \sim  \overline{F^{*n}}(x) \sim  n \overline{F}(x) = n \P(X_1 > x)
+.\]
+\section{Relation til artikel}
+\fxnote{Check dette med Nissens disp}
+Glynn og Whitt (1994) (Artikel 1) undersøger ligeledes halesandsynlighederne, idet de finder
+betingelser, hvorunder
+\[ 
+\frac{\log \P(Z>x)}{x} \to -\theta^*, \quad x \rightarrow \infty
+\]
+for $\theta^*>0$, og hvor $Z_n=f(A_n)$ og $Z_n \xrightarrow{d} Z$.
+
+Forskellen er, at de ikke antager, at $(X_i)\_{i \in \N}$ er uafhængige og identisk
+fordelte (iid.) eller positive, men alene strengt stationære, dvs.
+\[ 
+  (X_{n_1}, \ldots, X_{n_k}) \stackrel{d}{=} (X_{n_1+h}, \ldots, X_{n_k+h}), \quad \forall h. 
+\]
+De finder betingelser for to forskellige tilfælde, hvor funktionen $f(A_n)$ er givet ved:
+\begin{enumerate}
+\item $f(A_n)=Y_n$, hvor $Y_n$ er rekursivt defineret ved $Y_0=0$ og
+\[ 
+  Y_{n+1}=(Y_n+X_{n+1})^+. 
+\]
+\item $f(A_n)=M_n$, hvor
+\[
+M_n=\max\{A_k \mid 0\leq k\leq n\}. 
+\]
+\end{enumerate}
+Disse resultater kan ikke direkte overføres til tilfældet, hvor $(X_i)\_{i\in\mathbb{N}}$ er
+positive og iid. De er derimod relevante for mere generelle risikoprocesser, hvor man undersøger
+forskellen mellem præmieindtægter og skadetilgang.
+
+
+
+\section{Relevante resultater}
+\fxnote{Orden disse}
+Skriv bevis for del (2) af Sætning
+Pitman's kriterie
+cgf. konveks
+egenskaber for legendre-fenchel
+
+\subsection{Eksempler på begge fordelingstyper}
+Følgende fordelinger er light-tailed:
+\begin{itemize}
+\item Eksponential fordelingen med $\lambda$, hvor $\lambda > 0$.
+\item Gamma fordelingen (som er en generalisering af eksponential fordelingen) er light-tailed  med
+  $(\alpha, \beta) \in \R_{\ge }^2$
+\item Weibull fordelingen med $(k, \eta) \in [1,\infty)\times \R_{\ge}$ 
+\end{itemize}
+
+Følgende fordelinger er heavy-tailed:
+\begin{itemize}
+\item Log-normal fordelingen med $(\mu, \sigma) \in \R \times  \R_{\ge}$
+\item Pareto (Type II)/Lomax fordelingen med $(\alpha, \lambda) \in \R_{\ge}^2 $
+\item Weibull fordelingen med $(k, \eta) \in (0,1)\times \R_{\ge}$ 
+\end{itemize}
+
+
+
+
+
+
+
+
 
