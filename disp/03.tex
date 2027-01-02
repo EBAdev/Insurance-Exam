@@ -11,7 +11,7 @@ som ruin tidspunktet (første gang reserven er negativ), her bruger vi konventio
 
 \section{Cramér-Lundberg}
 
-Til at modellerer reserven har vi set på Cramér-Lundberg modellen, som antager at:
+Til at modellerer reserven har vi set på Cramér-Lundberg (CL) modellen, som antager at:
 \[ 
 R(t) = u+ct - \sum_{i=1}^{N(t)} X_i
 .\]
@@ -47,7 +47,7 @@ Som forsikringsselskab er vi intresseret i:
 \emph{finite time horizon ruin probability}.} For at bestemme disse sandsynlighedder definerer vi
 \begin{definition}[(Safety loading)]
 Lad $\mu_X = \E[X]$ og $\rho = \frac{\lambda \mu_X}{c}$, så er \emph{safety loading} faktoren i
-Cramér-Lundberg modellen givet ved:
+CL-modellen givet ved:
 \[ 
 \eta = \frac{c -  \lambda \mu_X}{\lambda \mu_X}  = \frac{1}{\rho} -1
 .\]
@@ -69,7 +69,7 @@ Bemærk her at:
 \section{Cramér-Lundberg for light-tailed fordelinger}
 
 
-\begin{proposition}[IV 2.2. ($\psi(u)$ øvre grænse)]
+\begin{proposition*}[IV.2.2. ($\psi(u)$ øvre grænse)]
   Antag \textbf{Cramér-betingelsen}, altså:
   \begin{itemize}
   \item $\eta > 0$
@@ -86,7 +86,7 @@ Bemærk her at:
     \psi(u) = \frac{\ee^{-\gamma u}}{\E[\ee^{\gamma \xi(u)} \mid  \tau(u) < \infty] } 
   ,\]
   hvor $\xi(u) = S(\tau(u)) - u$ er det vi kalder \emph{overshoot}, dvs. hvor meget vi går over 
-\end{proposition}
+\end{proposition*}
 Inden vi går i gang med beviset bemærker vi at en adjustment coefficient kun kan eksisterer i
 tilfældet hvor skadefordelingen $F$ er light-tailed. {\color{gray} Trivielt, da det følger af
 definitionen af heavy-tailed at $\kappa_S(1)(\gamma) = \infty$.}
@@ -99,7 +99,7 @@ eksisterer hvis det (konvekse) polynomie har to rødder og den anden rod ligger 
 \end{figure}
 
 
-\begin{proof}[af IV 2.2.]
+\begin{proof}[af IV.2.2.]
   Lad $\F_t = \sigma(N(s), X_i \mid  0\le s \le t, i \le N(s))$. 
   Betragt Wald Martingalen, 
   \begin{equation} 
@@ -176,15 +176,15 @@ Dermed er $M(t)$ en martingal med hensyn til filtreringen $(\F_t)_{t\geq 0}$.
   Hvilket er den ønskede identitet.
 \qed
 \end{proof}
-\begin{note}[(Lundbergs ulighed, Corollary IV 2.3.)]
+\begin{note}[(Lundbergs ulighed, Korollar IV.2.3.)]
   Da vi pr. definition altid har $\xi(\tau(u)) \ge 0$ n.s. kan vi simplificerer den øvre grænse til:
   \[ 
   \psi(u) \le \ee^{-\gamma u}
   .\]
   Hvilket er kendt som Lundbergs ulighed. Denne ulighed udtrykker at sandsynligheden for ruin
-  aftager eksponentielt med start kapitalen i forsikringsselskabet, (under Cramér-Lundberg modellen)
+  aftager eksponentielt med start kapitalen i forsikringsselskabet, (under CL-modellen)
 \end{note}
-\begin{note}[(Cramér-Lundbergs approksimation, Theorem IV 2.5.)]
+\begin{note}[(Cramér-Lundbergs approksimation, Sætning IV.2.5.)]
    Hvis vi yderligere antager at $\kappa'_{S(1)} (\gamma) < \infty $. Så gælder:
    \[ 
    \psi(u) \sim  C\ee^{-\gamma u} \quad \text{for }u \to \infty 

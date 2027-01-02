@@ -11,7 +11,7 @@ som ruin tidspunktet (første gang reserven er negativ), her bruger vi konventio
 
 \section{Cramér-Lundberg}
 
-Til at modellerer reserven har vi set på Cramér-Lundberg modellen, som antager at:
+Til at modellerer reserven har vi set på Cramér-Lundberg (CL) modellen, som antager at:
 \[ 
 R(t) = u+ct - \sum_{i=1}^{N(t)} X_i
 .\]
@@ -47,7 +47,7 @@ Som forsikringsselskab er vi intresseret i:
 \emph{finite time horizon ruin probability}.} For at bestemme disse sandsynlighedder definerer vi
 \begin{definition}[(Safety loading)]
 Lad $\mu_X = \E[X]$ og $\rho = \frac{\lambda \mu_X}{c}$, så er \emph{safety loading} faktoren i
-Cramér-Lundberg modellen givet ved:
+CL-modellen givet ved:
 \[ 
 \eta = \frac{c -  \lambda \mu_X}{\lambda \mu_X}  = \frac{1}{\rho} -1
 .\]
@@ -68,3 +68,96 @@ Bemærk her at:
 \end{itemize}
 
 \section{Cramér-Lundberg for heavy-tailed fordelinger}
+I det light-tailed tilfælde havvde vi Cramér-betingelsen, som gav os mulighed for at afgøre ruin
+sandsynligheden explict. Det kan vi dog ikke i det heavy-tailed tilfælde, da $m_X(s) = \infty $ for
+alle $s> 0$. Vi benytter en alternativ karakterisering og definerer derfor:
+\begin{definition}[(Spræng-tidspunkterne \& Trappehøjderne i CL)]
+  trappe-tidspunkterne i CL-modellen er en række rekursivt definerede stop tider givet
+  ved:
+  \begin{align*} 
+    \tau_+ &= \tau_+(1) = \tau(0) = \inf \{ t >0 \mid S(t) >0 \}\\
+    \tau_+(i) &= \inf \{ t \ge \tau_+(i-1) \mid  S(t) > S(\tau_+(i-1)) \}, \quad \text{for
+    }i=2,3,\ldots 
+  .\end{align*}
+  Ydermere, er trappehøjderne i CL-modellen er defineret ved:
+  \begin{align*}
+    L_1 &= S(\tau_+(1)), \\
+    L_i &= S(\tau_{+}(i)) - S(\tau_{+}(i-1)) \quad  \text{for }i =2,3,\ldots 
+  .\end{align*}
+\end{definition}
+Trappehøjderne $(T_i)_{ i \in \N}$ udgør en iid. følge og maksimum af surplus processen er summen af
+trappe højderne:
+\[ 
+  M = \sup_{t \ge 0}S(t) = \sum_{i=1}^{K} L_i = S(\tau_{+}(K))
+.\]
+Her angiver $K$ antallet af trappetrin, og er naturligvis stokastisk. Hvis $\eta > 0$ er $K$ n.s.
+endelig. 
+
+% Foto Ladders
+
+Trappe-højde fordelingen er givet ved:
+\[ 
+G_+(x) = \P(S(\tau_+) \le x, \tau_+ < \infty )
+.\]
+Af definitionen er det klart at $G_+(x)$ er et mål koncentreret på $(0,\infty )$. For $\eta > 0$ er
+$G$ \emph{defective}, idet 
+\[ 
+\| G_+ \|  = G_+(\infty ) = \P(\tau_+ < \infty ) = \psi(0) < \infty 
+.\]
+\begin{theorem*}[IV.3.1 (Density of $G_+$)]
+  I CL-modellen med $\rho = \frac{\lambda\mu_X}{c}<1 $ (ækvivalent $\eta > 0$) er $G_+$ givet ved
+  den \emph{defective} tæthed:
+  \[
+    g_+(x) =\frac{\lambda \overline{F}(x)}{c} = \rho f_I(x)
+  ,\]
+  hvor $f_I(x) = \frac{\overline{F}(x)}{\mu_X}$ er den integrerede hale. Helt ækvivalent gælder
+  $G_+(x) = \rho F_I(x)$.
+\end{theorem*}
+Vi viser ikke dette resultat af hensyn til tiden, men vil benytte det i beviset til følgende
+sætning:
+\begin{corollary}[IV.3.2 (Pollaczek-Kinchin formelen)]
+  I CL-modellen med $\eta > 0$ er ruin sandsynligheden med $u =0$ givet ved $\psi(0)=\rho$.
+  Derudover gælder for alle $u \ge 0$,
+  \[ 
+  \psi(u) = (1-\rho) \sum_{n=1}^{\infty} \rho^{n}\overline{F^{*n}_I}(u)
+  .\]
+\end{corollary}
+\begin{proof}
+  Fra Sætning IV.3.1 har vi:
+
+\qed
+\end{proof}
+
+
+
+
+
+
+\section{Relevante resultater}
+
+Bevis for $K$ n.s. endelig
+Subexponential inequality.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
