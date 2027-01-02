@@ -1,1 +1,68 @@
 \chapter{Ruin Theory (heavy-tailed)}
+\selectlanguage{danish}
+Ruin teori hander om at afgøre sandsynligheden for ruin i et forsikringsselskab. Helt konkret,
+hvis$R(t)$ er forsikringsselskabets reserve (til tid $t$), og $u=R(0)$ start kapitalen, definerer
+vi:
+\[ 
+\tau(u) = \inf \{ t>0 \mid  R(t) < 0 \}
+,\]
+som ruin tidspunktet (første gang reserven er negativ), her bruger vi konventionen $\inf \emptyset
+= \infty $.
+
+\section{Cramér-Lundberg}
+
+Til at modellerer reserven har vi set på Cramér-Lundberg modellen, som antager at:
+\[ 
+R(t) = u+ct - \sum_{i=1}^{N(t)} X_i
+.\]
+Hvor
+\begin{itemize}
+\item $(N_t)_{t\ge 0}$ er en Poisson process med konstant intensitet $\lambda$,
+  {\color{gray}$N_t$ er antallet af claims til tid $t$}.
+\item $(X_i)_{i \in \N}$ er en følge af iid. skadestørrelser med fælles fordeling $F$, alle
+  uafhængige af $N(t)$. 
+\item $c$ er den samlede præmie rate, og vi har antaget den er konstant.
+\end{itemize}
+Reserven er altså en kontinuert tilstrømning af præmier, fratrukket omkostningen af de indkomne
+forsikringskrav. Reserven er desuden stokastisk, og $\tau$ er derfor en stop tid. En alternativ
+karakterisering af reserven, der ofte giver pænere udtryk matematisk er \emph{claim surplus}
+processen, som er givet ved:
+\[ 
+S(t) = u - R(t) = \sum_{i=1}^{N(t)} X_i - c t
+.\]
+Hvormed:
+\[ 
+\tau(u) = \inf \{ t > 0 \mid  S(t) > u \}
+.\]
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/cramer-process.png}
+\caption{Cramér-Lundberg modellens $R(t)$ og $S(t)$}
+\end{figure}
+Som forsikringsselskab er vi intresseret i:
+\[ 
+\psi(u) = \P(\tau(u) < \infty ) \quad \text{ og } \psi(u,t) = \P(\tau(u) \le t)
+.\]
+{\color{gray} Vi kalder disse sandsynlighedder hhv. \emph{infinite time horizon ruin probability} og
+\emph{finite time horizon ruin probability}.} For at bestemme disse sandsynlighedder definerer vi
+\begin{definition}[(Safety loading)]
+Lad $\mu_X = \E[X]$ og $\rho = \frac{\lambda \mu_X}{c}$, så er \emph{safety loading} faktoren i
+Cramér-Lundberg modellen givet ved:
+\[ 
+\eta = \frac{c -  \lambda \mu_X}{\lambda \mu_X}  = \frac{1}{\rho} -1
+.\]
+\end{definition}
+Bemærk her at:
+\begin{itemize}
+\item Hvis $\eta \le 0$ så er ruin sikkert, dvs. $\psi(u)=1$ for alle $u\ge 0$.
+
+{  \color{gray}
+\item Da $N(t) \to \infty $ giver LLN for compound Poisson processer at:
+  \[ 
+  \sum_{i=1}^{N(t)} X_i \xrightarrow[t \to \infty ]{a.s.} \lambda \mu_X
+  .\]
+  Dermed ser vi at $\rho = \frac{\lambda \mu_X}{c} $ er ratioen mellem long-run forventet claim size
+  og præmie-indtægts raten. Hvis $\eta > 0$ er $\rho > 1$, hvilket giver intuitionen bag at ruin
+  ikke er sikkert i dette tilfælde.
+}
+\end{itemize}
