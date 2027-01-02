@@ -1,2 +1,306 @@
 \chapter{Ruin Theory (light-tailed)}
+\selectlanguage{danish}
+Ruin teori hander om at afgøre sandsynligheden for ruin i et forsikringsselskab. Helt konkret,
+hvis$R(t)$ er forsikringsselskabets reserve (til tid $t$), og $u=R(0)$ start kapitalen, definerer
+vi:
+\[ 
+\tau(u) = \inf \{ t>0 \mid  R(t) < 0 \}
+,\]
+som ruin tidspunktet (første gang reserven er negativ).
+
+\section{Cramér-Lundberg}
+
+Til at modellerer reserven har vi set på Cramér-Lundberg modellen, som antager at:
+\[ 
+R(t) = u+ct - \sum_{i=1}^{N(t)} X_i
+.\]
+Hvor
+\begin{itemize}
+\item $(N_t)_{t\ge 0}$ er en Poisson process med konstant intensitet $\lambda$,
+  {\color{gray}$N_t$ er antallet af claims til tid $t$}.
+\item $(X_i)_{i \in \N}$ er en følge af iid. skadestørrelser med fælles fordeling $F$, alle
+  uafhængige af $N(t)$. 
+\item $c$ er den samlede præmie rate, og vi har antaget den er konstant.
+\end{itemize}
+Reserven er altså en kontinuert tilstrømning af præmier, fratrukket omkostningen af de indkomne
+forsikringskrav. Reserven er desuden stokastisk, og $\tau$ er derfor en stop tid. En alternativ
+karakterisering af reserven, der ofte giver pænere udtryk matematisk er \emph{claim surplus}
+processen, som er givet ved:
+\[ 
+S(t) = u - R(t) = \sum_{i=1}^{N(t)} X_i - c t
+.\]
+Hvormed:
+\[ 
+\tau(u) = \inf \{ t > 0 \mid  S(t) > u \}
+.\]
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/cramer-process.png}
+\caption{Cramér-Lundberg modellens $R(t)$ og $S(t)$}
+\end{figure}
+Som forsikringsselskab er vi intresseret i:
+\[ 
+\psi(u) = \P(\tau(u) < \infty ) \quad \text{ og } \psi(u,t) = \P(\tau(u) \le t)
+.\]
+{\color{gray} Vi kalder disse sandsynlighedder hhv. \emph{infinite time horizon ruin probability} og
+\emph{finite time horizon ruin probability}.} For at bestemme disse sandsynlighedder definerer vi
+\begin{definition}[(Safety loading)]
+Lad $\mu_X = \E[X]$ og $\rho = \frac{\lambda \mu_X}{c}$, så er \emph{safety loading} faktoren i
+Cramér-Lundberg modellen givet ved:
+\[ 
+\eta = \frac{c -  \lambda \mu_X}{\lambda \mu_X}  = \frac{1}{\rho} -1
+.\]
+\end{definition}
+Bemærk her at:
+\begin{itemize}
+\item Hvis $\eta \le 0$ så er ruin sikkert, dvs. $\psi(u)=1$ for alle $u\ge 0$.
+
+{  \color{gray}
+\item Da $N(t) \to \infty $ giver LLN for compound Poisson processer at:
+  \[ 
+  \sum_{i=1}^{N(t)} X_i \xrightarrow[t \to \infty ]{a.s.} \lambda \mu_X
+  .\]
+  Dermed ser vi at $\rho = \frac{\lambda \mu_X}{c} $ er ratioen mellem long-run forventet claim size
+  og præmie-indtægts raten. Hvis $\eta > 0$ er $\rho > 1$, hvilket giver intuitionen bag at ruin
+  ikke er sikkert i dette tilfælde.
+}
+\end{itemize}
+
+\begin{proposition}[IV 2.2. ($\psi(u)$ øvre grænse)]
+  Antag \textbf{Cramér-betingelsen}, altså:
+  \begin{itemize}
+  \item $\eta > 0$
+  \item Der findes $\gamma > 0$ så $\kappa_{S(1)}(\gamma)=0$,  hvor
+    \[ 
+      \kappa_{S(1)}(\gamma) 
+      {\color{gray}= \log m_{S(1)}(\gamma) }
+      = \log \E\left[ \ee^{\gamma S(1)} \right]
+    .\]
+    {\color{gray} $\gamma$ betegnes som \emph{adjustment coefficient}}
+  \end{itemize}
+  Så gælder
+  \[ 
+    \psi(u) = \frac{\ee^{-\gamma u}}{\E[\ee^{\gamma \xi(u)} \mid  \tau(u) < \infty] } 
+  ,\]
+  hvor $\xi(u) = S(\tau(u)) - u$ er det vi kalder \emph{overshoot}, dvs. hvor meget vi går over 
+\end{proposition}
+Inden vi går i gang med beviset bemærker vi at en adjustment coefficient kun kan eksisterer i
+tilfældet hvor skadefordelingen $F$ er light-tailed. {\color{gray} Trivielt, da det følger af
+definitionen af heavy-tailed at $\kappa_S(1)(\gamma) = \infty$.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/adjustment-coeff.png}
+\caption{Adjustment Coefficient visualiseret. Vi har altid $\kappa(0)=0$, så $\gamma$
+eksisterer hvis det (konvekse) polynomie har to rødder og den anden rod ligger til højre. Dette viser også at $\gamma$ er unik, hvis den findes.} 
+\end{figure}
+
+
+\begin{proof}[af IV 2.2.]
+  Lad $\F_t = \sigma(N(s), X_i \mid  0\le s \le t, i \le N(s))$. 
+  Betragt Wald Martingalen, 
+  \begin{equation} 
+  M(t) = \ee^{\gamma S(t) - t \kappa_{S(1)}(\gamma)} = \ee^{\gamma S(t)}
+  \label{eq:disp3-wald}
+  .\end{equation}
+  Hvor sidste lighed følger af Cramér-betingelsen. 
+  \begin{description}
+\item[Martingal]
+  \end{description}
+Lad $0 \le  s \le t$. Ved at benytte stationære uafhængige tilvækster for compound
+Poisson processen får vi:
+\begin{align*}
+  \E[M(t)\mid\F_s]
+  &= \E[\ee^{\gamma S(t)}\mid\F_s]
+  = M(s)\E[\ee^{\gamma(S(t)-S(s))}]
+  = M(s)\ee^{-c\gamma(t-s)} \E\left[ \ee^{\gamma\sum_{i=1}^{N(t)-N(s)}X_i} \right]\\
+  & \color{gray}=
+  M(s)\ee^{-c\gamma(t-s)} 
+  \sum_{k=0}^{\infty} m_X(\gamma)^k \ee^{-\lambda(t-s)} \frac{(\lambda(t-s))^k}{k!}\\
+  &= M(s)\ee^{ (t-s)\left( \lambda(m_X(\gamma)-1)-c\gamma \right) } 
+  = M(s)\ee^{(t-s)\kappa_{S(1)}(\gamma)} 
+  = M(s).
+\end{align*}
+Hvor vi undervejs benyttede at MGF for compound Poisson er kendt. 
+Dermed er $M(t)$ en martingal med hensyn til filtreringen $(\F_t)_{t\geq 0}$.
+
+  \begin{description}
+  \item [Filtration] 
+  \end{description}
+  En homogen compound Poisson process er Cádlag og en Lévy process. Hvilket giver
+    at filtrationen $(\F(t))_{t\ge 0}$ er højrekontinuert.
+  
+
+\begin{description}
+\item[Optimal Stopping Theorem] 
+\end{description}
+  $M(t)$ opfylder betingelserne for \emph{Optional Stopping Theorem} (OST), og dermed:
+  \[ 
+    \E[M(\tau(u) \wedge  t)] = \E[M(0)] = 1
+  .\]
+  Ydermere,
+  \[ 
+    \E[M(\tau(u) \wedge t) = \E[\ee^{\gamma S(\tau(u) \wedge t)}] 
+    = 
+    \underbrace{
+    \E[\ee^{\gamma S(\tau(u) \wedge t)}\1_{\{ \tau(u) \le t \}}] 
+  }_{I_1(t)}
+  + \underbrace{
+  \E[\ee^{\gamma S(\tau(u) \wedge t)}\1_{\{ \tau(u) > t \}}]
+}_{I_2(t)}
+  .\]
+  Domineret konvergens (med $\ee^{\gamma u}$ som majorant) giver 
+  \[
+    I_2(t) \xrightarrow[t \to \infty ]{}  0
+  \]
+  For $I_1(t)$, da $\1_{\{\tau(u) \le t \}} \xrightarrow[t \to \infty ]{} \1_{\{ \tau(u) < \infty
+  \}}$ giver monoton konvergens:
+  \[ 
+  I_1(t) \xrightarrow[t \to  \infty ]{} 
+  \E[\ee^{\gamma S(\tau(u))}\1_{\{ \tau(u) < \infty  \}}]
+  .\]
+  Hvormed vi ser at:
+  \[ 
+  1 = \lim_{t \to \infty} I_1(t) + \lim_{t \to \infty} I_2(t) 
+  = \E[\ee^{\gamma S(\tau(u))}\1_{\{ \tau(u) < \infty  \}}]
+  = \E[\ee^{\gamma (\xi(u) + u)}\1_{\{ \tau(u) < \infty  \}} ]
+  = \ee^{\gamma u} \E[\ee^{\gamma \xi(u)} \1_{\{ \tau(u) < \infty  \}}]
+  .\]
+   Hvilket medfører:
+  \[ 
+  1 = \ee^{\gamma u} \E[\ee^{\gamma \xi(u)} \mid \tau(u) < \infty ]\P(\tau(u) < \infty ) 
+  .\]
+  Hvilket er den ønskede identitet.
+\qed
+\end{proof}
+\begin{note}[(Lundbergs ulighed, Corollary IV 2.3.)]
+  Da vi pr. definition altid har $\xi(\tau(u)) \ge 0$ n.s. kan vi simplificerer den øvre grænse til:
+  \[ 
+  \psi(u) \le \ee^{-\gamma u}
+  .\]
+  Hvilket er kendt som Lundbergs ulighed. Denne ulighed udtrykker at sandsynligheden for ruin
+  aftager eksponentielt med start kapitalen i forsikringsselskabet, (under Cramér-Lundberg modellen)
+\end{note}
+\begin{note}[(Cramér-Lundbergs approksimation, Theorem IV 2.5.)]
+   Hvis vi yderligere antager at $\kappa'_{S(1)} (\gamma) < \infty $. Så gælder:
+   \[ 
+   \psi(u) \sim  C\ee^{-\gamma u} \quad \text{for }u \to \infty 
+   ,\]
+   hvor 
+   \[ 
+   C = \frac{c(1-\rho)}{\kappa_{S(1)}'(\gamma)} \le 1
+   .\]
+   Uligheden følger af Lundbergs ulighed. 
+\end{note}
+\begin{note}[(Eksakte ruin sandsynlighedder)]
+  Typisk er det ikke muligt at afgøre Ruin sandsynlighed eksakt, og ovenstående approksimation er
+  derfor det bedste vi kan i denne model. Men hvis det antages at skadesstørrelsen er
+  eksponentialfordelt, med intenistet $\delta > \lambda$ så gælder:
+  \[ 
+  \psi(u) = \frac{\lambda}{\delta c}  \ee^{-\gamma u}
+  ,\]
+  hvor $\gamma = \delta - \frac{\lambda}{c}$.
+\end{note}
+
+\section{Relation til artikel}
+Vi har tidligere været interesseret i at udregne sandsynligheden for ruin og dermed været
+interesseret i at modellere reserven, hvor ruin sker når reserven bliver negativ. Det er dog
+urealistisk at reserven bliver uendelig stor og oftest vil forsikringsselskabet udbetale udbytte.
+Men hvilken udbytteudbetalingsstrategi er optimal for at maksimere den forventede
+tilbagediskonterede værdi af udbyttebetalingerne til aktionærerne? Dette ser de på i artiklen
+\emph{Optimal Dividends: Analysis with Brownian Motion} af Hans U. Gerber og Elias S. W. Shiu.
+
+I artiklen påpeger de at De Finetti fandt at den optimale strategi er en såkaldt barrier-strategi (i
+vores model setup, generelt kunne det også være en bandstrategi) og han fandt at den optimale
+barriere kan bestemmes. Reserven bliver her modelleret ved
+\[
+X(t)=x+\mu t+\sigma W(t)
+\]
+hvor $x>0$ er initial overskud (reserve), $\mu>0, \sigma>0$ og $W(t)$ er en standard Wiener process.
+Da reserven modelleres ved brug af en Brownian motion og udbyttet bliver betalt ved brug af
+barrierstrategien vil ruin ske med sandsynlighed 1. Dvs. når reserven rammer barrieren $b$, så vil
+det overskydende (overflowet) blive udbetalt i form af dividender. 
+
+
+
+
+
+\section{Yderligere detaljer til bevis}
+
+\textbf{Konvergens af $I_1(t)$.}
+
+Betragt først $I_1(t)$. For $t\to\infty$ har vi punktvis konvergens:
+\[
+\1_{\{\tau(u)\leq t\}}
+\xrightarrow[t\to\infty]{}
+\1_{\{\tau(u)<\infty\}}.
+\]
+På hændelsen $\{\tau(u)<\infty\}$ gælder desuden, at
+\[
+S(\tau(u)\wedge t)=S(\tau(u))
+\]
+for alle $t\geq \tau(u)$. På komplementet $\{\tau(u)=\infty\}$ er indikatoren derimod nul for alle endelige $t$. Dermed får vi den punktvise konvergens
+\[
+\ee^{\gamma S(\tau(u)\wedge t)}
+\1_{\{\tau(u)\leq t\}}
+\xrightarrow[t\to\infty]{}
+\ee^{\gamma S(\tau(u))}
+\1_{\{\tau(u)<\infty\}}.
+\]
+For $t_1\leq t_2$ gælder endvidere
+\[
+\ee^{\gamma S(\tau(u)\wedge t_1)}
+\1_{\{\tau(u)\leq t_1\}}
+\leq
+\ee^{\gamma S(\tau(u)\wedge t_2)}
+\1_{\{\tau(u)\leq t_2\}},
+\]
+idet begge sider er ikke-negative, og venstresiden er nul, når $\tau(u)>t_1$.
+Vi kan derfor anvende monoton konvergens, hvilket giver
+\[
+I_1(t)\xrightarrow[t\to\infty]{}
+\E\left[
+\ee^{\gamma S(\tau(u))}
+\1_{\{\tau(u)<\infty\}}
+\right].
+\]
+
+
+\noindent\textbf{Konvergens af $I_2(t)$.}
+
+Betragt nu $I_2(t)$. På hændelsen $\{\tau(u)>t\}$ er processen endnu ikke overskredet niveauet $u$.
+Dermed har vi $S(t)\leq u$ på $\{\tau(u)>t\}.$ Det følger således, at
+\[
+0 \leq \ee^{\gamma S(\tau(u)\wedge t)} \1_{\{\tau(u)>t\}} 
+= \ee^{\gamma S(t)} \1_{\{\tau(u)>t\}}
+\leq \ee^{\gamma u}.
+\]
+Da $\eta>0$, giver SLLN, at
+\[
+\frac{S(t)}{t}
+\xrightarrow[t\to\infty]{a.s.}
+-\eta<0,
+\]
+hvilket medfører $S(t)\to-\infty$ a.s. Samtidig har vi
+\[
+\1_{\{\tau(u)>t\}}
+\xrightarrow[t\to\infty]{}
+\1_{\{\tau(u)=\infty\}}.
+\]
+Dermed følger det, at
+\[
+\ee^{\gamma S(t)}\1_{\{\tau(u)>t\}}
+\xrightarrow[t\to\infty]{a.s.}0.
+\]
+Da $0\leq \ee^{\gamma S(t)}\1_{\{\tau(u)>t\}} \leq \ee^{\gamma u},$ og $\ee^{\gamma u}$ er
+integrabel, giver domineret konvergens således
+\[
+I_2(t)
+=\E\left[e^{\gamma S(t)}\1_{\{\tau(u)>t\}}\right]
+\xrightarrow[t\to\infty]{}0.
+\]
+
+\section{Relevante resultater}
+Sikker Ruin ved $\eta \le 0$. Wald martingaler er martingaler. Bevis for note med
+eksponential-fordeling.
 
